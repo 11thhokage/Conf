@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Secret Message</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(
+        180deg,
+        #fff9c4 0%,
+        #fff59d 50%,
+        #ffe082 100%
+    );
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+}
+
+/* Floating Flowers */
+.flowers{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.flower{
+    position:absolute;
+    font-size:2rem;
+    animation:float linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:700px;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    border-radius:30px;
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    border:4px solid rgba(255,193,7,.3);
+}
+
+.title{
+    font-family:'Dancing Script',cursive;
+    font-size:3rem;
+    color:#d4a017;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#6d4c41;
+    margin-bottom:30px;
+}
+
+.flower-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.flower-icon{
+    font-size:2rem;
+    animation:bounce 2s infinite;
+}
+
+.flower-icon:nth-child(2){
+    animation-delay:.3s;
+}
+.flower-icon:nth-child(3){
+    animation-delay:.6s;
+}
+.flower-icon:nth-child(4){
+    animation-delay:.9s;
+}
+.flower-icon:nth-child(5){
+    animation-delay:1.2s;
+}
+.flower-icon:nth-child(6){
+    animation-delay:1.5s;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.confession{
+    display:none;
+    margin-top:25px;
+    animation:fadeIn 1.5s ease;
+}
+
+.confession p{
+    font-size:1.1rem;
+    line-height:1.8;
+    color:#5d4037;
+}
+
+.highlight{
+    color:#e65100;
+    font-weight:700;
+}
+
+button{
+    background:#fbc02d;
+    color:#5d4037;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(251,192,45,.4);
+}
+
+button:hover{
+    transform:translateY(-3px);
+    background:#f9a825;
+}
+
+.heart{
+    font-size:3rem;
+    margin-top:20px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.footer{
+    margin-top:25px;
+    color:#8d6e63;
+    font-size:.95rem;
+}
+
+@media(max-width:768px){
+
+    .card{
+        padding:30px 20px;
+    }
+
+    .title{
+        font-size:2.4rem;
+    }
+
+    .confession p{
+        font-size:1rem;
+    }
+
+    button{
+        width:100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<div class="container">
+    <div class="card">
+
+        <div class="flower-row">
+            <span class="flower-icon">🌹</span>
+            <span class="flower-icon">🌻</span>
+            <span class="flower-icon">🌷</span>
+            <span class="flower-icon">🪷</span>
+            <span class="flower-icon">🌼</span>
+            <span class="flower-icon">🌺</span>
+        </div>
+
+        <h1 class="title">For My Someone Special</h1>
+
+        <p class="subtitle">
+            A little message from my heart 🌻
+        </p>
+
+        <button onclick="showConfession()">
+            Open My Heart 💛
+        </button>
+
+        <div class="confession" id="confession">
+
+            <p>
+                Among all the beautiful flowers in the world—
+                the <span class="highlight">rose</span>,
+                <span class="highlight">sunflower</span>,
+                <span class="highlight">tulip</span>,
+                <span class="highlight">lily</span>,
+                <span class="highlight">daisy</span>,
+                and <span class="highlight">orchid</span>—
+                none of them shine as brightly as you do in my eyes.
+                <br><br>
+
+                Every day, you bring warmth into my life just like the sun brings life to a garden.
+                Your smile brightens my day, your presence makes ordinary moments feel special,
+                and without even realizing it, you've become someone I look forward to thinking about.
+                <br><br>
+
+                So today, I just want to be honest...
+                <br><br>
+
+                <span class="highlight">
+                    I like you.
+                </span>
+                <br><br>
+
+                More than words can fully explain.
+                And whether this feeling is returned or not,
+                I wanted you to know that meeting you has been one of the most beautiful things that has happened to me.
+                💛
+            </p>
+
+            <div class="heart">💛</div>
+
+            <div class="footer">
+                Made with sincerity and a virtual garden full of flowers 🌻🌹🌷
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showConfession() {
+    document.getElementById("confession").style.display = "block";
+}
+
+const flowerContainer = document.getElementById("flowers");
+
+const flowers = [
+    "🌹",
+    "🌻",
+    "🌷",
+    "🪷",
+    "🌼",
+    "🌺"
+];
+
+for(let i = 0; i < 30; i++){
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+    flower.innerHTML =
+        flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.left = Math.random() * 100 + "%";
+
+    flower.style.fontSize =
+        (Math.random() * 25 + 20) + "px";
+
+    flower.style.animationDuration =
+        (Math.random() * 10 + 10) + "s";
+
+    flower.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    flowerContainer.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
