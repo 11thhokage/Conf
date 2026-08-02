@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slam Book Information Form</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: "Patrick Hand", cursive;
+}
+
+body {
+    background: linear-gradient(
+        180deg,
+        #fff9c4,
+        #fffde7,
+        #fff8e1
+    );
+}
+
+.container {
+    backdrop-filter: blur(10px);
+    border: 4px dashed #ffd54f;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8a6200;
+    margin-top: -10px;
+}
+
+input,
+textarea {
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    transform: scale(1.01);
+    border-color: #ffca28;
+}
+
+.flower-icon {
+    animation:
+        moveFlowers 25s linear infinite,
+        floatFlower 4s ease-in-out infinite;
+}
+
+@keyframes floatFlower {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.flower-row {
+    position: absolute;
+    width: 200%;
+    display: flex;
+    justify-content: space-around;
+    top: 20%;
+    animation: moveFlowers 25s linear infinite;
+}
+
+.delay1 {
+    top: 50%;
+    animation-duration: 35s;
+}
+
+.delay2 {
+    top: 80%;
+    animation-duration: 45s;
+}
+
+.flower-icon {
+    font-size: 40px;
+    opacity: 0.4;
+}
+
+@keyframes moveFlowers {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0%);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: min(700px, 90%);
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #8a6200;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ffe083;
+    border-radius: 10px;
+    background: #fffef6;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #ffc107;
+    color: #333;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffca28;
+}
+
+#status {
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .flower-icon {
+        font-size: 28px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="flower-row">
+        <span class="flower-icon">🌹</span>
+        <span class="flower-icon">🌻</span>
+        <span class="flower-icon">🌷</span>
+        <span class="flower-icon">🪷</span>
+        <span class="flower-icon">🌼</span>
+        <span class="flower-icon">🌺</span>
+    </div>
+
+    <div class="flower-row delay1">
+        <span class="flower-icon">🌻</span>
+        <span class="flower-icon">🌼</span>
+        <span class="flower-icon">🌷</span>
+        <span class="flower-icon">🌹</span>
+        <span class="flower-icon">🌺</span>
+        <span class="flower-icon">🪷</span>
+    </div>
+
+    <div class="flower-row delay2">
+        <span class="flower-icon">🌺</span>
+        <span class="flower-icon">🌻</span>
+        <span class="flower-icon">🌹</span>
+        <span class="flower-icon">🌼</span>
+        <span class="flower-icon">🪷</span>
+        <span class="flower-icon">🌷</span>
+    </div>
+</div>
+
+<div class="container">
+
+<h1>🌻 My Little Information Book 🌻</h1>
+
+<p class="subtitle">
+    Leave a little piece of your information here ✨
+</p>
+
+    <form id="contactForm">
+
+        <label>Your name</label>
+        <input type="text" id="name" required>
+
+        <label>What's your favorite food?</label>
+        <input type="text" id="food">
+
+        <label>What's your favorite drink?</label>
+        <input type="text" id="drink">
+
+        <label>What's your favorite dessert?</label>
+        <input type="text" id="dessert">
+
+        <label>What's your favorite place to visit?</label>
+        <input type="text" id="place">
+
+        <label>Favorite movie?</label>
+        <input type="text" id="movie">
+
+        <label>Favorite singer or band?</label>
+        <input type="text" id="singer">
+
+        <label>Favorite song(s)?</label>
+        <textarea id="songs"></textarea>
+
+        <label>What makes you happy?</label>
+        <textarea id="happy"></textarea>
+
+        <label>What instantly annoys you?</label>
+        <textarea id="annoy"></textarea>
+
+        <label>What helps you relax?</label>
+        <textarea id="relax"></textarea>
+
+        <button type="submit">
+            Submit 🌻
+        </button>
+
+    </form>
+
+    <div id="status"></div>
+
+</div>
+
+<script>
+    emailjs.init({
+        publicKey: "j1MLBiJVnJtvv5U87"
+    });
+
+    const form = document.getElementById("contactForm");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        status.innerHTML = "🌻 Saving your answers...";
+
+        const templateParams = {
+            name: document.getElementById("name").value,
+
+            message: `
+🌻 SLAM BOOK ANSWERS 🌻
+
+Name:
+${document.getElementById("name").value}
+
+Favorite food:
+${document.getElementById("food").value}
+
+Favorite drink:
+${document.getElementById("drink").value}
+
+Favorite dessert:
+${document.getElementById("dessert").value}
+
+Favorite place:
+${document.getElementById("place").value}
+
+Favorite movie:
+${document.getElementById("movie").value}
+
+Favorite singer or band:
+${document.getElementById("singer").value}
+
+Favorite songs:
+${document.getElementById("songs").value}
+
+What makes you happy?
+${document.getElementById("happy").value}
+
+What instantly annoys you?
+${document.getElementById("annoy").value}
+
+What helps you relax?
+${document.getElementById("relax").value}
+`
+        };
+
+        emailjs.send(
+            "service_upf2re9",
+            "template_y2qkz5i",
+            templateParams
+        )
+        .then(function () {
+            status.innerHTML = "🌻 Successfully sent!";
+            form.reset();
+        })
+        .catch(function (error) {
+            console.log(error);
+            status.innerHTML = "❌ Unable to send the form.";
+        });
+
+    });
+</script>
+
+</body>
+
+</html>
